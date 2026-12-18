@@ -1,6 +1,7 @@
 import numpy as np
 from mnp.data import bundle_dir
 import yaml
+from pathlib import Path
 
 #task 2.1
 PATH = bundle_dir()

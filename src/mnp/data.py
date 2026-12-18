@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 import os
+#os.environ["MNP_BUNDLE"] = "../data/curated-2026-11-06"
 
 #find bundle from environment variable
 def bundle_dir():
@@ -16,7 +17,9 @@ def bundle_dir():
 
 
 
-BUNDLE = Path(".")                                   # the folder this README is in
+BUNDLE = bundle_dir()     
+assert (BUNDLE / "README.md").is_file()
+
 TABLES_DIR = BUNDLE / "data" / "curated" / "tables"
 
 TABLE_NAMES = ("sources", "samples", "measurements", "series", "series_members", "curves",
@@ -77,9 +80,9 @@ def curve_points_long(t, selected_only=True):
 meas = measurements_with_samples(t)          # 814 rows
 points = curve_points_long(t)                # the points of the selected curves
 
-# the ACS spectra in long form: frequency, quantity (chi_real or chi_imag), value, state
-# acs = points[(points["method"] == "ACS") & points["quantity"].isin(["chi_real", "chi_imag"])]
-# acs[["measurement_id", "quantity", "x_value", "y_value", "y_unc", "y_unit", "normalization", "state_label"]]
+#the ACS spectra in long form: frequency, quantity (chi_real or chi_imag), value, state
+acs = points[(points["method"] == "ACS") & points["quantity"].isin(["chi_real", "chi_imag"])]
+acs[["measurement_id", "quantity", "x_value", "y_value", "y_unc", "y_unit", "normalization", "state_label"]]
 
 #flags
 def split_list(cell):
@@ -94,7 +97,7 @@ def issues_of(t, table, row_ids):
     return links.merge(t["issues"], on="issue_id", how="left", validate="many_to_one")
 
 
-#issues_of(t, "measurements", meas["measurement_id"].head(1))[["issue_id", "issue_type", "confidence", "description"]]
+issues_of(t, "measurements", meas["measurement_id"].head(1))[["issue_id", "issue_type", "confidence", "description"]]
 
 
 #State_class mapping function of step 1
