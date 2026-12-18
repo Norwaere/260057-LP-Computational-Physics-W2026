@@ -1,0 +1,26 @@
+# folders
+data/
+figures/
+references/
+#notebook test folder, old backups mostly
+notebooks_old/ 
+
+# file category
+*.pdf
+
+
+# scratch
+quicknotes/
+
+# virtual environments
+.venv/
+venv/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
